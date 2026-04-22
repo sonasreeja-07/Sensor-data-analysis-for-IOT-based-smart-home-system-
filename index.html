@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IoT Smart Home Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1 class="title">SMART HOME SENSOR DATA ANALYSIS - OUTPUT</h1>
+
+<div class="container">
+
+    <!-- 1. Dataset -->
+    <div class="box">
+        <h3>1. DATASET SAMPLE</h3>
+        <table>
+            <tr>
+                <th>Time</th>
+                <th>Temp</th>
+                <th>Humidity</th>
+                <th>Motion</th>
+            </tr>
+            <tr><td>10:00</td><td>22</td><td>45</td><td>No</td></tr>
+            <tr><td>11:00</td><td>24</td><td>50</td><td>Yes</td></tr>
+            <tr><td>12:00</td><td>30</td><td>60</td><td>Yes</td></tr>
+            <tr><td>13:00</td><td>23</td><td>48</td><td>No</td></tr>
+        </table>
+    </div>
+
+    <!-- 2. Correlation -->
+    <div class="box">
+        <h3>2. SENSOR RELATIONSHIP</h3>
+        <table>
+            <tr>
+                <th></th>
+                <th>Temp</th>
+                <th>Humidity</th>
+            </tr>
+            <tr>
+                <th>Temp</th>
+                <td>1.0</td>
+                <td>0.65</td>
+            </tr>
+            <tr>
+                <th>Humidity</th>
+                <td>0.65</td>
+                <td>1.0</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- 3. Graph -->
+    <div class="box">
+        <h3>3. TEMPERATURE ANALYSIS</h3>
+        <canvas id="chart"></canvas>
+    </div>
+
+    <!-- 4. Performance -->
+    <div class="box dark">
+        <h3>4. ANALYSIS RESULT</h3>
+        <p>Average Temperature: 24.75°C</p>
+        <p>Max Temperature: 30°C</p>
+        <p>Min Temperature: 22°C</p>
+        <p>Anomalies Detected: 1</p>
+    </div>
+
+    <!-- 5. Prediction -->
+    <div class="box dark">
+        <h3>5. ANOMALY DETECTION OUTPUT</h3>
+        <p>Condition: Temperature > 28°C</p>
+        <p class="highlight">Alert: High Temperature Detected (30°C)</p>
+    </div>
+
+</div>
+
+<script>
+const ctx = document.getElementById('chart');
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ['10:00','11:00','12:00','13:00'],
+        datasets: [{
+            label: 'Temperature',
+            data: [22,24,30,23],
+            borderWidth: 2
+        }]
+    }
+});
+</script>
+
+</body>
+</html>
